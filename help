@@ -1,0 +1,147 @@
+1. Implicit Wait (Espera Implícita)
+
+Esta es como un tiempo de espera que le dices al navegador:
+"Si no encuentras un elemento en la página, sigue buscando durante un máximo de X segundos antes de fallar."
+
+Código:
+
+driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+
+Qué hace:
+
+   Le estamos diciendo al navegador:
+    "Cuando intentes encontrar algo, espera hasta 10 segundos antes de rendirte."
+
+    Es útil para lidiar con páginas que cargan lentamente.
+
+Cuándo usarlo:
+Si toda tu página carga despacio o algunos elementos tardan en aparecer.
+2. Explicit Wait (Espera Explícita)
+
+Aquí controlas qué estás esperando. No le dices al navegador "espera por todo", sino "espera específicamente por este elemento o esta condición".
+
+Código:
+
+WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+WebElement errorMessage = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("error-message-id")));
+Assert.assertEquals(errorMessage.getText(), "Mensaje de error esperado");
+
+Qué hace:
+
+    WebDriverWait le dice al navegador:
+    "Voy a esperar hasta 10 segundos por algo específico."
+
+    wait.until espera hasta que el mensaje de error esté visible en la pantalla.
+
+    Assert.assertEquals verifica si el texto que aparece es exactamente el que esperas.
+
+Cuándo usarlo:
+
+    Cuando solo algunos elementos tardan en aparecer.
+
+    Es más preciso que el Implicit Wait.
+
+3. Assert (Afirmación o Validación)
+
+Un "Assert" es como un chequeo:
+"¿Es esto lo que esperaba? Si no lo es, lanza un error."
+
+Código:
+
+String actualErrorText = errorElement.getText();
+String expectedErrorText = "El mensaje esperado";
+Assert.assertEquals(actualErrorText, expectedErrorText, "El mensaje de error no coincide");
+
+Qué hace:
+
+    Obtiene el texto que ves en la pantalla (actualErrorText).
+
+    Lo compara con lo que esperas (expectedErrorText).
+
+    Si no coinciden, dice:
+    "¡Error! Algo está mal."
+
+Cuándo usarlo:
+
+    Para validar que el texto, títulos o mensajes sean correctos.
+
+4. Trabajar con Tablas Comunes
+
+Una tabla es una colección de filas y columnas, como en Excel. A veces necesitas:
+
+    Leer algo específico.
+
+    Buscar un valor en cualquier parte de la tabla.
+
+Caso 1: Obtener el texto de una celda específica
+
+Código:
+
+WebElement cell = rows.get(1).findElements(By.tagName("td")).get(2);
+System.out.println("El valor de la celda es: " + cell.getText());
+
+Qué hace:
+
+    Encuentra todas las filas de la tabla (rows).
+
+    Encuentra todas las columnas de la fila 2 (get(1) es la fila 2 porque empezamos desde 0).
+
+    De esas columnas, selecciona la tercera (get(2)).
+
+    Imprime el texto de esa celda.
+
+Cuándo usarlo:
+Cuando necesitas leer datos de un lugar específico.
+Caso 2: Buscar un valor en toda la tabla
+
+Código:
+
+for (WebElement row : rows) {
+    List<WebElement> cells = row.findElements(By.tagName("td"));
+    for (WebElement cell : cells) {
+        if (cell.getText().equals("Valor a buscar")) {
+            valueFound = true;
+            break;
+        }
+    }
+}
+Assert.assertTrue(valueFound, "El valor no se encontró en la tabla");
+
+Qué hace:
+
+    Recorre cada fila (for (WebElement row : rows)).
+
+    Dentro de cada fila, recorre cada celda (for (WebElement cell : cells)).
+
+    Compara el texto de cada celda con el valor que buscas.
+
+    Si lo encuentra, detiene la búsqueda.
+
+    Valida con Assert.assertTrue que encontró el valor.
+
+Cuándo usarlo:
+Cuando no sabes dónde está el dato y necesitas buscarlo.
+5. XPaths
+
+Los XPath son direcciones que le dices al navegador para encontrar un elemento en la página. Es como decir:
+"Ve al segundo piso, tercer cuarto, cajón de la derecha."
+Buenas prácticas:
+
+    Si sabes parte del texto, usa contains:
+
+//*[contains(text(), 'Texto parcial')]
+
+Si necesitas precisión, combina atributos:
+
+    //input[@type='text' and @name='username']
+
+Ejemplo:
+
+WebElement element = driver.findElement(By.xpath("//button[text()='Enviar']"));
+element.click();
+
+Qué hace:
+Busca un botón que tenga exactamente el texto "Enviar" y lo clickea.
+
+Cuándo usarlo:
+Cuando necesitas identificar elementos difíciles o específicos.

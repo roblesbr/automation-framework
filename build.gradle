@@ -1,0 +1,35 @@
+plugins {
+    id 'java'
+    id 'io.qameta.allure' version '2.9.6'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Selenium
+    implementation 'org.seleniumhq.selenium:selenium-java:4.23.0'
+
+    // WebDriverManager
+    implementation 'io.github.bonigarcia:webdrivermanager:5.5.3'
+
+    // Cucumber
+    implementation 'io.cucumber:cucumber-java:7.15.0'
+    implementation 'io.cucumber:cucumber-testng:7.15.0'
+
+    // TestNG
+    testImplementation 'org.testng:testng:7.10.2'
+
+    // Allure Reporting
+    testImplementation 'io.qameta.allure:allure-testng:2.29.0'
+    testImplementation 'io.qameta.allure:allure-cucumber7-jvm:2.29.0'
+}
+
+test {
+    useTestNG()
+    testLogging {
+        events "passed", "skipped", "failed"
+    }
+    systemProperty 'cucumber.options', '--plugin io.qameta.allure.cucumber7jvm.AllureCucumber7Jvm'
+}
